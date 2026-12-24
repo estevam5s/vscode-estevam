@@ -1,55 +1,33 @@
-import '../styles/global.css'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/jetbrains-mono'
+import './estilo.css'
+import type { Metadata, Viewport } from 'next'
+import type { CSSProperties, ReactNode } from 'react'
+import { Moldura } from '@/comp/Moldura'
+import { itens, SITE } from '@/lib/arquivos'
+import { ler } from '@/lib/dados'
+import { variaveis } from '@/lib/cores'
 
-import { Inter } from '@next/font/google'
-
-const inter = Inter({ subsets: ['latin'] })
-
-import { Menu } from '@/components/Menu'
-import { Header } from '@/components/Header'
-import { Explorer } from '@/components/Explorer'
-import { Footer } from '@/components/Footer'
-import { OpenFilesTabs } from '@/components/OpenFilesTabs'
-import { OpenFilesProvider } from '@/hooks/useOpenFiles'
-
-export const metadata = {
-  title: {
-    default: 'VSCODE | Estevam Souza',
-    template: '%s | Estevam Souza'
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  description: "CTO at @Rocketseat. Passionate about education and changing people's lives through programming.",
+const descricao = 'As extensões, as configurações e o tema do meu VS Code, atualizados sozinhos quando mudo algo no editor.'
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE), title: { default: 'VS Code de Estevam Souza', template: '%s | VS Code de Estevam Souza' }, description: descricao,
+  icons: '/favicon.png', openGraph: { title: 'VS Code de Estevam Souza', description: descricao, locale: 'pt_BR', type: 'website', url: SITE },
+}
+export async function generateViewport(): Promise<Viewport> {
+  const d = await ler()
+  return { themeColor: variaveis(d?.estado.tema)['--titulo'] }
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default async function Raiz({ children }: { children: ReactNode }) {
+  const d = await ler(), e = d?.estado
   return (
-    <html lang="en" className={inter.className}>
-      <head />
-      <body className="bg-[#7F7FD5] bg-app">
-        <div className="z-10 relative h-screen p-20 flex items-center justify-center">
-          <div className="bg-[#232135] overflow-hidden border border-[#72707D] w-full max-w-[1480px] aspect-video shadow-md shadow-black/20 rounded-lg grid grid-rows-layout">
-            <OpenFilesProvider>
-              <Header />
-
-              <div className="grid grid-cols-editor max-h-full">
-                <Menu />
-                <Explorer />
-
-                <div className="h-full relative flex flex-col">
-                  <OpenFilesTabs />
-                  <div className="h-full relative">{children}</div>
-                </div>
-              </div>
-            </OpenFilesProvider>
-            <Footer />
-          </div>
-        </div>
+    <html lang="pt-BR" style={{ ...variaveis(e?.tema), colorScheme: e?.tema.claro ? 'light' : 'dark' } as CSSProperties}>
+      <body>
+        <Moldura itens={itens(d)} hash={e?.hash ?? null} em={e?.em ?? null} tema={e?.tema.nome ?? ''} versao={e?.editor.versao ?? ''}
+          configuracoes={Object.entries(e?.settings ?? {}).map(([chave, v]) => ({ chave, valor: JSON.stringify(v).slice(0, 120) }))}
+          extensoes={(e?.extensoes ?? []).map(({ id, nome, autor, descricao, desativada, icone }) => ({ id, nome, autor, descricao: descricao.slice(0, 140), desativada, icone }))}>
+          {children}
+        </Moldura>
       </body>
     </html>
   )

@@ -1,7 +1,7 @@
 const inicio = ['/terminal/:p*', '/softwares/:p*', '/others/:p*', '/projeto/:p*']
 export default {
   poweredByHeader: false,
-  images: { remotePatterns: [{ protocol: 'https', hostname: '*.gallery.vsassets.io' }], imageSizes: [32, 64, 96, 128, 256], deviceSizes: [640], minimumCacheTTL: 2678400 },
+  images: { remotePatterns: [{ protocol: 'https', hostname: '*.gallery.vsassets.io' }, { protocol: 'https', hostname: 'sistemas.estevamsouza.com.br', pathname: '/ver/**' }], imageSizes: [32, 64, 96, 128, 256], deviceSizes: [384, 768], minimumCacheTTL: 2678400 },
   redirects: async () => [
     ...inicio.map((source) => ({ source, destination: '/', permanent: false })),
     { source: '/vscode', destination: '/', permanent: false },

@@ -21,3 +21,4 @@ test('mantém o que é configuração comum', () => {
 test('troca a pasta pessoal por ~', () => { assert.equal(limpar('/Users/alguem/x/y'), '~/x/y'); assert.ok(vaza('/Users/alguem/x')) })
 test('lê JSON com comentário e vírgula sobrando', () => assert.deepEqual(lerJsonc('{ // oi\n "a": "http://x//y", /* z */ "b": [1,2,], }'), { a: 'http://x//y', b: [1, 2] }))
 test('o vigia e o site usam a mesma limpeza', () => assert.equal(readFileSync('agente/limpar.mjs', 'utf8'), readFileSync('src/lib/limpar.mjs', 'utf8')))
+test('o vigia e o site geram o mesmo perfil', () => assert.equal(readFileSync('agente/perfil.mjs', 'utf8'), readFileSync('src/lib/perfil.mjs', 'utf8')))

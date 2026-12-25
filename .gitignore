@@ -9,3 +9,5 @@ next-env.d.ts
 .DS_Store
 config.json
 ultimo.txt
+extras.json
+horas.json

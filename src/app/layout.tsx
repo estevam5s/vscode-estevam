@@ -4,14 +4,14 @@ import './estilo.css'
 import type { Metadata, Viewport } from 'next'
 import type { CSSProperties, ReactNode } from 'react'
 import { Moldura } from '@/comp/Moldura'
-import { itens, SITE } from '@/lib/arquivos'
-import { ler } from '@/lib/dados'
+import { emHoras, itens, SITE } from '@/lib/arquivos'
+import { ler, lerParte, marca } from '@/lib/dados'
 import { variaveis } from '@/lib/cores'
 
-const descricao = 'As extensões, as configurações e o tema do meu VS Code, atualizados sozinhos quando mudo algo no editor.'
+const descricao = 'Meu VS Code ao vivo, com extensões e configurações, mais os meus projetos, a stack e as horas programando.'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE), title: { default: 'VS Code de Estevam Souza', template: '%s | VS Code de Estevam Souza' }, description: descricao,
-  icons: '/favicon.png', openGraph: { title: 'VS Code de Estevam Souza', description: descricao, locale: 'pt_BR', type: 'website', url: SITE },
+  icons: '/favicon.png', alternates: { types: { 'application/rss+xml': '/mudancas.xml' } }, openGraph: { title: 'VS Code de Estevam Souza', description: descricao, locale: 'pt_BR', type: 'website', url: SITE },
 }
 export async function generateViewport(): Promise<Viewport> {
   const d = await ler()
@@ -19,11 +19,11 @@ export async function generateViewport(): Promise<Viewport> {
 }
 
 export default async function Raiz({ children }: { children: ReactNode }) {
-  const d = await ler(), e = d?.estado
+  const [d, p, h, m] = await Promise.all([ler(), lerParte('portfolio'), lerParte('horas'), marca()]), e = d?.estado
   return (
     <html lang="pt-BR" style={{ ...variaveis(e?.tema), colorScheme: e?.tema.claro ? 'light' : 'dark' } as CSSProperties}>
       <body>
-        <Moldura itens={itens(d)} hash={e?.hash ?? null} em={e?.em ?? null} tema={e?.tema.nome ?? ''} versao={e?.editor.versao ?? ''}
+        <Moldura itens={itens(d)} hash={m.marca} em={m.em} horas={h ? emHoras(h.total) : null} projetos={(p?.projetos ?? []).map(({ nome, url }) => ({ nome, url }))} tema={e?.tema.nome ?? ''} versao={e?.editor.versao ?? ''}
           configuracoes={Object.entries(e?.settings ?? {}).map(([chave, v]) => ({ chave, valor: JSON.stringify(v).slice(0, 120) }))}
           extensoes={(e?.extensoes ?? []).map(({ id, nome, autor, descricao, desativada, icone }) => ({ id, nome, autor, descricao: descricao.slice(0, 140), desativada, icone }))}>
           {children}

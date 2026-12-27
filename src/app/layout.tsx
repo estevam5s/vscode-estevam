@@ -1,6 +1,7 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './estilo.css'
+import './legal.css'
 import type { Metadata, Viewport } from 'next'
 import type { CSSProperties, ReactNode } from 'react'
 import { Moldura } from '@/comp/Moldura'
@@ -11,7 +12,8 @@ import { variaveis } from '@/lib/cores'
 const descricao = 'Meu VS Code ao vivo, com extensões e configurações, mais os meus projetos, a stack e as horas programando.'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE), title: { default: 'VS Code de Estevam Souza', template: '%s | VS Code de Estevam Souza' }, description: descricao,
-  icons: '/favicon.png', alternates: { types: { 'application/rss+xml': '/mudancas.xml' } }, openGraph: { title: 'VS Code de Estevam Souza', description: descricao, locale: 'pt_BR', type: 'website', url: SITE },
+  icons: '/favicon.png', alternates: { types: { 'application/rss+xml': '/mudancas.xml' } }, openGraph: { title: 'VS Code de Estevam Souza', description: descricao, locale: 'pt_BR', type: 'website', url: SITE, siteName: 'VS Code de Estevam Souza', images: [{ url: '/social.png', width: 1200, height: 630, alt: 'VS Code de Estevam Souza' }] },
+  twitter: { card: 'summary_large_image', title: 'VS Code de Estevam Souza', description: descricao, images: ['/social.png'] },
 }
 export async function generateViewport(): Promise<Viewport> {
   const d = await ler()

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Icone } from '@/comp/Icone'
 import { Lista } from '@/comp/Lista'
@@ -5,6 +6,8 @@ import { Numeros } from '@/comp/Graficos'
 import { dia, emHoras, hora, numero } from '@/lib/arquivos'
 import { ler, lerParte } from '@/lib/dados'
 import { calcular } from '@/lib/horas'
+
+export const metadata: Metadata = { alternates: { canonical: '/', types: { 'application/rss+xml': '/mudancas.xml' } } }
 
 export default async function Inicio() {
   const [d, h, p, c] = await Promise.all([ler(), lerParte('horas'), lerParte('portfolio'), lerParte('copia')])

@@ -124,6 +124,7 @@ export function Moldura({ children, itens, extensoes, configuracoes, hash, em, t
       <footer className="rodape">
         <span className="vivo" role="status">{aviso || (em ? <>Atualizado {agora ? passou(em, agora) : ''}</> : 'Aguardando o primeiro envio')}</span>
         {horas && <Link className="some" href="/horas">{horas} programando</Link>}<span className="some">{extensoes.length} extensões</span><span className="some">{tema}</span><span className="some">VS Code {versao}</span>
+        <Link href="/legal">Documentos</Link>
         <a href="https://github.com/estevam5s" rel="noreferrer" target="_blank">GitHub</a>
         <a className="some" href="https://github.com/diego3g/faladev" rel="noreferrer" target="_blank">Inspirado no fala.dev, de Diego Fernandes</a>
       </footer>

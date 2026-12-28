@@ -29,7 +29,7 @@ const { rows } = await db.query('select id, name, url, category, expected_status
 const minusculo = (r) => r.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '').toLowerCase()
 
 // ───── stack: linguagens pelo tamanho do código e ferramentas pelos manifestos
-const LINGUAS = { '.py': 'Python', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.mts': 'TypeScript', '.js': 'JavaScript', '.jsx': 'JavaScript', '.mjs': 'JavaScript', '.cjs': 'JavaScript', '.sql': 'SQL', '.css': 'CSS', '.scss': 'CSS', '.html': 'HTML', '.vue': 'Vue', '.astro': 'Astro', '.sh': 'Shell', '.al': 'Alloy', '.swift': 'Swift', '.rs': 'Rust', '.go': 'Go', '.c': 'C', '.h': 'C', '.cpp': 'C++', '.java': 'Java', '.kt': 'Kotlin', '.php': 'PHP', '.ps1': 'PowerShell', '.ino': 'Arduino' }
+const LINGUAS = { '.py': 'Python', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.mts': 'TypeScript', '.js': 'JavaScript', '.jsx': 'JavaScript', '.mjs': 'JavaScript', '.cjs': 'JavaScript', '.sql': 'SQL', '.css': 'CSS', '.scss': 'CSS', '.html': 'HTML', '.vue': 'Vue', '.astro': 'Astro', '.sh': 'Shell', '.aft': 'Aft', '.al': 'Aft', '.swift': 'Swift', '.rs': 'Rust', '.go': 'Go', '.c': 'C', '.h': 'C', '.cpp': 'C++', '.java': 'Java', '.kt': 'Kotlin', '.php': 'PHP', '.ps1': 'PowerShell', '.ino': 'Arduino' }
 const F = [ // [grupo, nome, dependências]
   ['Interface', 'React', ['react']], ['Interface', 'Next.js', ['next']], ['Interface', 'Vue', ['vue']], ['Interface', 'Astro', ['astro']], ['Interface', 'Vite', ['vite']], ['Interface', 'Tailwind CSS', ['tailwindcss']], ['Interface', 'Radix UI', [/^@radix-ui\//, 'radix-ui']], ['Interface', 'React Native e Expo', ['expo', 'react-native']], ['Interface', 'Three.js', ['three']], ['Interface', 'Framer Motion', ['framer-motion', 'motion']], ['Interface', 'GSAP', ['gsap']], ['Interface', 'Recharts', ['recharts']],
   ['Servidor', 'Express', ['express']], ['Servidor', 'Fastify', ['fastify']], ['Servidor', 'FastAPI', ['fastapi']], ['Servidor', 'Flask', ['flask']], ['Servidor', 'Model Context Protocol', ['@modelcontextprotocol/sdk', 'mcp']], ['Servidor', 'WebSocket', ['ws', 'socket.io', 'websockets']], ['Servidor', 'Zod', ['zod']],
@@ -60,7 +60,7 @@ function ler(raiz) {
 }
 const codigos = new Map(), ling = {}, ferr = {}
 for (const dono of readdirSync('/codigos')) for (const r of existsSync('/codigos/' + dono) && statSync('/codigos/' + dono).isDirectory() ? readdirSync('/codigos/' + dono) : []) {
-  const p = `/codigos/${dono}/${r}`; if (!statSync(p).isDirectory() || r === 'dataforge') continue // dataforge é o nome antigo do alloy
+  const p = `/codigos/${dono}/${r}`; if (!statSync(p).isDirectory() || ['dataforge', 'alloy'].includes(r)) continue // nomes antigos da aft
   const x = ler(p); codigos.set(`${dono}/${r}`.toLowerCase(), x)
   for (const [l, b] of Object.entries(x.tam)) { const e = (ling[l] ||= { nome: l, bytes: 0, projetos: 0 }); e.bytes += b; if (b > 2000) e.projetos++ }
   for (const [g, n] of x.usa) (ferr[n] ||= { nome: n, grupo: g, projetos: 0 }).projetos++

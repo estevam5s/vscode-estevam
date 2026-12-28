@@ -7,7 +7,7 @@ import { join, extname } from 'node:path'
 import { USUARIO } from './coletar.mjs'
 
 export const PAUSA = 30, INICIO = 15 // minutos: intervalo máximo contado como trabalho contínuo, e quanto vale a primeira marca de um período
-const LINGUAS = { '.py': 'Python', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.js': 'JavaScript', '.jsx': 'JavaScript', '.mjs': 'JavaScript', '.sql': 'SQL', '.html': 'HTML', '.css': 'CSS', '.scss': 'CSS', '.md': 'Markdown', '.mdx': 'Markdown', '.json': 'JSON', '.sh': 'Shell', '.al': 'Alloy', '.df': 'Alloy', '.vue': 'Vue', '.astro': 'Astro', '.ipynb': 'Jupyter', '.yml': 'YAML', '.yaml': 'YAML', '.c': 'C', '.h': 'C', '.cpp': 'C++', '.java': 'Java', '.cs': 'C#', '.lua': 'Lua', '.php': 'PHP', '.rs': 'Rust', '.go': 'Go', '.prisma': 'Prisma' }
+const LINGUAS = { '.py': 'Python', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.js': 'JavaScript', '.jsx': 'JavaScript', '.mjs': 'JavaScript', '.sql': 'SQL', '.html': 'HTML', '.css': 'CSS', '.scss': 'CSS', '.md': 'Markdown', '.mdx': 'Markdown', '.json': 'JSON', '.sh': 'Shell', '.aft': 'Aft', '.al': 'Aft', '.df': 'Aft', '.vue': 'Vue', '.astro': 'Astro', '.ipynb': 'Jupyter', '.yml': 'YAML', '.yaml': 'YAML', '.c': 'C', '.h': 'C', '.cpp': 'C++', '.java': 'Java', '.cs': 'C#', '.lua': 'Lua', '.php': 'PHP', '.rs': 'Rust', '.go': 'Go', '.prisma': 'Prisma' }
 const PROJETOS = process.env.VSC_PROJETOS || '/Volumes/Sistemas/Document-macos/sistemas'
 const PULAR = /^(node_modules|\.next|\.venv|dist|out|build)$|^\._/
 // Repositórios com datas criadas por ferramenta (demonstrações do CommitForge): não contam.

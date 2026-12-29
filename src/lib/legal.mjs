@@ -1,6 +1,6 @@
 // Documentos do site. Mudou cookie, fornecedor ou formulário, mudar aqui e a data.
 export const MARCA = "VS Code de Estevam Souza"
-export const LEGAL_DATA = '27 de dezembro de 2026', LEGAL_ISO = '2026-12-27', LEGAL_URL = 'https://vscode-estevam.vercel.app'
+export const LEGAL_DATA = '29 de dezembro de 2026', LEGAL_ISO = '2026-12-29', LEGAL_URL = 'https://vscode-estevam.vercel.app'
 export const RESUMO = 'Termos, privacidade, cookies, retenção de dados e segurança, em linguagem direta.'
 export const LEGAL_LINKS = [
   [
@@ -104,6 +104,7 @@ export const LEGAL = [
           "Base legal: legítimo interesse em manter o site no ar e seguro (LGPD, art. 7º, IX). O site não tem formulário, cadastro, medição de audiência nem anúncio."
         ],
         "l": [
+          "Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar. Serve para responder e retomar o assunto, e fica no servidor de atendimento do responsável (Chatwoot, na Contabo). Não mande senha nem documento.",
           "Registro técnico do servidor: IP, horário e endereço pedido, para segurança e para resolver defeitos.",
           "Com a página aberta, o navegador pergunta ao site a cada 10 segundos se há novidade. O pedido não leva dado seu, só o que o registro técnico já guarda."
         ]
@@ -151,13 +152,14 @@ export const LEGAL = [
       {
         "h": "1. Visitando o site",
         "p": [
-          "Visitar o site não grava cookie. Não há cookie de anúncio nem de medição."
+          "Visitar o site não grava cookie. Não há cookie de anúncio nem de medição.",
+          "Chat: se você mandar mensagem, o navegador guarda o código da conversa, para você continuar de onde parou. Sem mensagem, nada é guardado pelo chat."
         ]
       },
       {
         "h": "2. Preferências",
         "p": [
-          "Não há login. Nada fica guardado no seu navegador além da cópia temporária que todo site usa para abrir mais rápido."
+          "Não há login. Fora o chat, nada fica guardado no seu navegador além da cópia temporária que todo site usa para abrir mais rápido."
         ]
       },
       {

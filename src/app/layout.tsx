@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter'
+import ChatSistema from '@/components/chat-sistema'
 import '@fontsource-variable/jetbrains-mono'
 import './estilo.css'
 import './legal.css'
@@ -30,6 +31,7 @@ export default async function Raiz({ children }: { children: ReactNode }) {
           extensoes={(e?.extensoes ?? []).map(({ id, nome, autor, descricao, desativada, icone }) => ({ id, nome, autor, descricao: descricao.slice(0, 140), desativada, icone }))}>
           {children}
         </Moldura>
+        <ChatSistema />
       </body>
     </html>
   )

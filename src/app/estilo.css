@@ -141,3 +141,5 @@ main:focus{outline:0}
   .topo{grid-template-columns:1fr auto auto;gap:8px}.lista-stack li{grid-template-columns:minmax(0,1fr);gap:0}.colunas{gap:4px}.barras-h span{flex-basis:86px}.barras-h i{width:calc((100% - 252px)*var(--v))}
   .publicadas li{grid-template-columns:36px minmax(0,1fr)}.publicadas>li>b{grid-column:2;text-align:left;font-size:15px}.publicadas b small{display:inline;margin-left:5px}.com-copia{grid-template-columns:minmax(0,1fr)}.com-copia .acoes button{height:36px}.barra>*:nth-child(5){display:none}
 }
+
+.topo .marca{display:inline-flex;align-items:center;gap:8px;min-width:0}.topo .marca img{border-radius:6px;flex:none}

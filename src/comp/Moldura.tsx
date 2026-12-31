@@ -81,7 +81,7 @@ export function Moldura({ children, itens, extensoes, configuracoes, hash, em, t
   return (
     <div className="janela" data-aberto={aberto || undefined}>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
-      <header className="topo"><Link href="/">VS Code de Estevam Souza</Link><button type="button" onClick={() => { setPainel('busca'); setAberto(true); setTimeout(() => campo.current?.focus(), 30) }}><Search size={14} aria-hidden />Buscar arquivo, projeto ou extensão</button><button type="button" className="abre-paleta" aria-label="Abrir a paleta de comandos" title="Paleta de comandos (Ctrl ou Cmd, Shift e P)" onClick={() => dispatchEvent(new Event('abrir-paleta'))}><Command size={16} aria-hidden /></button></header>
+      <header className="topo"><Link href="/" className="marca"><img src="/icone.svg" alt="" width={24} height={24} />VS Code de Estevam Souza</Link><button type="button" onClick={() => { setPainel('busca'); setAberto(true); setTimeout(() => campo.current?.focus(), 30) }}><Search size={14} aria-hidden />Buscar arquivo, projeto ou extensão</button><button type="button" className="abre-paleta" aria-label="Abrir a paleta de comandos" title="Paleta de comandos (Ctrl ou Cmd, Shift e P)" onClick={() => dispatchEvent(new Event('abrir-paleta'))}><Command size={16} aria-hidden /></button></header>
       <Paleta acoes={acoes} />
       <nav className="barra" aria-label="Painéis">
         <button type="button" aria-pressed={painel === 'arquivos' && aberto} aria-label="Arquivos" title="Arquivos" onClick={() => trocar('arquivos')}><Files size={24} strokeWidth={1.5} /></button>

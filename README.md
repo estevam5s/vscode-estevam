@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/favicon.png" alt="Logo: VS Code ao vivo" width="120" />
+<img src="public/icone.svg" alt="Logo: VS Code ao vivo" width="120" />
 
 # VS Code ao vivo: o editor de Estevam Souza como ele está agora
 
